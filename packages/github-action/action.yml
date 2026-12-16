@@ -1,0 +1,43 @@
+name: 'RuleCheck AI Instruction Auditor'
+description: 'Audit repository AI coding instructions (AGENTS.md, CLAUDE.md, Cursor rules, Copilot instructions) and run deterministic checks.'
+author: 'RuleCheck Contributors'
+
+inputs:
+  working-directory:
+    description: 'Repository directory to audit'
+    required: false
+    default: '.'
+  config:
+    description: 'Optional path to rulecheck.config.json'
+    required: false
+  changed-only:
+    description: 'Limit code checks to Git-changed files'
+    required: false
+    default: 'false'
+  fail-on:
+    description: 'Severity threshold that fails the workflow: error, warning, or none'
+    required: false
+    default: 'error'
+  report-format:
+    description: 'Output report format: markdown, json, or both'
+    required: false
+    default: 'markdown'
+  output-file:
+    description: 'Optional file path to save the generated report'
+    required: false
+
+outputs:
+  exit-code:
+    description: 'Numeric RuleCheck exit code (0, 1, or 2)'
+  instructions-analyzed:
+    description: 'Total instructions discovered and analyzed'
+  rules-failed:
+    description: 'Number of failed deterministic rule checks'
+  report-markdown:
+    description: 'Markdown audit report'
+  report-json:
+    description: 'JSON audit report'
+
+runs:
+  using: 'node20'
+  main: 'dist/index.mjs'

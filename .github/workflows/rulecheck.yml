@@ -1,0 +1,57 @@
+name: RuleCheck AI Instruction Audit
+
+on:
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      fail_on:
+        description: 'Severity threshold (error, warning, none)'
+        required: false
+        default: 'error'
+        type: choice
+        options:
+          - error
+          - warning
+          - none
+      changed_only:
+        description: 'Limit code checks to changed files'
+        required: false
+        default: 'true'
+        type: boolean
+
+permissions:
+  contents: read
+
+jobs:
+  rulecheck:
+    name: Audit AI Instructions
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          fetch-depth: 2
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@f40ffcd9367d9f12939873eb1018b921a783ffaa # v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: '22'
+          cache: 'pnpm'
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Build RuleCheck
+        run: pnpm build
+
+      - name: Run RuleCheck GitHub Action
+        uses: ./packages/github-action
+        with:
+          working-directory: '.'
+          changed-only: ${{ inputs.changed_only || 'false' }}
+          fail-on: ${{ inputs.fail_on || 'error' }}
+          report-format: 'both'
+          output-file: 'rulecheck-report.md'

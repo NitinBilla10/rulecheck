@@ -1,0 +1,7 @@
+---
+description: Broken frontmatter
+globs: [unclosed
+alwaysApply: true
+---
+
+- Do not use `console.log`.

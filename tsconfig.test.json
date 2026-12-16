@@ -1,0 +1,15 @@
+{
+  "extends": "./tsconfig.base.json",
+  "compilerOptions": {
+    "noEmit": true,
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "baseUrl": ".",
+    "paths": {
+      "@rulecheck/core": ["./packages/core/src/index.ts"],
+      "@rulecheck/rules": ["./packages/rules/src/index.ts"],
+      "rulecheck-cli": ["./packages/cli/src/index.ts"]
+    }
+  },
+  "include": ["tests/**/*.ts", "packages/**/*.test.ts", "packages/github-action/src/**/*.ts"]
+}

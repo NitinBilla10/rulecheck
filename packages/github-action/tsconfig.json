@@ -1,0 +1,10 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "rootDir": "src",
+    "outDir": "dist-tsc",
+    "composite": true
+  },
+  "references": [{ "path": "../core" }, { "path": "../rules" }],
+  "include": ["src/**/*.ts"]
+}

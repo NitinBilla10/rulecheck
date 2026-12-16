@@ -1,0 +1,9 @@
+---
+description: Frontend TypeScript rules
+globs: src/components/**/*.tsx
+alwaysApply: false
+---
+
+# Frontend Components
+
+- All frontend components must use TypeScript.

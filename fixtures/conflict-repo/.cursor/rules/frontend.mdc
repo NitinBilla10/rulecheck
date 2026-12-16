@@ -1,0 +1,14 @@
+---
+description: Frontend component rules
+globs: src/components/**/*.tsx
+alwaysApply: false
+---
+
+# Frontend Rules
+
+- All frontend components must use TypeScript.
+
+# API & Backend Rules
+
+- All API routes must use the shared error handler.
+- Write new backend scripts in JavaScript.

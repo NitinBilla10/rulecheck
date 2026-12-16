@@ -1,0 +1,9 @@
+{
+  "name": "prohibited-imports-deps-fixture",
+  "version": "1.0.0",
+  "private": true,
+  "dependencies": {
+    "lodash": "^4.17.21",
+    "axios": "^1.7.0"
+  }
+}

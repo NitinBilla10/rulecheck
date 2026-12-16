@@ -1,0 +1,6 @@
+---
+description: API rules
+globs: packages/api/src/**/*.ts
+---
+
+- All API routes must have corresponding tests.
